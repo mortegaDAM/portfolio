@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { ArrowUpRight, Github, Lock } from "lucide-react";
+import { ArrowUpRight, Github, House, Lock } from "lucide-react";
 import { track } from "@vercel/analytics";
 import Giant from "@/components/Giant";
 import Kinetic from "@/components/Kinetic";
@@ -127,9 +127,10 @@ export default function Work({ t }: { t: T }) {
             />
             <div className="col-start-2 flex flex-col items-start gap-3">
               {p.status && (
-                <span className={`inline-flex items-center gap-2 border px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] ${p.status === "dev" ? "border-accent text-accent" : "border-line text-muted"}`}>
+                <span className={`inline-flex items-center gap-2 border px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] ${p.status === "confidential" ? "border-line text-muted" : "border-accent text-accent"}`}>
                   {p.status === "confidential" && <Lock size={12} />}
-                  {p.status === "dev" ? t.dev : t.confidential}
+                  {p.status === "private" && <House size={12} />}
+                  {t[p.status]}
                 </span>
               )}
               <p className="max-w-[60ch] text-base leading-normal text-muted">{p.summary}</p>

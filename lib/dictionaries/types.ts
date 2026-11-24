@@ -5,7 +5,7 @@ export type Project = {
   n: string;
   title: string;
   summary: string;
-  status?: "dev" | "confidential";
+  status?: "dev" | "confidential" | "private";
   // [before, highlighted word, after]
   heading: [string, string, string];
   body: string;

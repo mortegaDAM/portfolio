@@ -10,6 +10,11 @@ export const shots = {
     { light: "/projects/recmnd-2-light.png", dark: "/projects/recmnd-2-dark.png", width: 780, height: 1688 },
     { light: "/projects/recmnd-3-light.png", dark: "/projects/recmnd-3-dark.png", width: 780, height: 1688 },
   ],
+  nido: [
+    { light: "/projects/nido-1-light.png", dark: "/projects/nido-1-dark.png", width: 780, height: 1688 },
+    { light: "/projects/nido-2-light.png", dark: "/projects/nido-2-dark.png", width: 780, height: 1688 },
+    { light: "/projects/nido-3-light.png", dark: "/projects/nido-3-dark.png", width: 780, height: 1688 },
+  ],
   portfolio: {
     main: { light: "/light-main.png", dark: "/dark-main.png", width: 1600, height: 900 },
     mobile: { light: "/light-mobile.png", dark: "/dark-mobile.png", width: 780, height: 1688 },
@@ -24,6 +29,7 @@ export const shots = {
 export const stacks = {
   encuadre: ["Next.js 16", "React 19", "TypeScript", "NestJS", "Prisma", "PostgreSQL", "Socket.IO"],
   recmnd: ["React Native", "Expo", "Expo Router", "TypeScript", "Supabase", "PostgreSQL"],
+  nido: ["Next.js 15", "React 19", "TypeScript", "SQLite", "Tailwind CSS", "PWA", "Tailscale"],
   internship: ["Spring Boot", "Angular", "Python", "Docker"],
   portfolio: ["Next.js 16", "GSAP", "Framer Motion", "Tailwind CSS", "TypeScript"],
   lydia: ["Next.js", "React", "Bootstrap 5", "Vanilla CSS", "SEO"],
