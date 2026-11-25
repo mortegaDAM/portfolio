@@ -21,8 +21,8 @@ export const shots = {
   },
   // The client photo is blurred in the image files themselves
   lydia: {
-    main: { light: "/lydia-main.png", dark: "/lydia-main.png", width: 1818, height: 933 },
-    mobile: { light: "/lydia-mobile.png", dark: "/lydia-mobile.png", width: 387, height: 841 },
+    main: { light: "/lydia-main.png", dark: "/lydia-main.png", width: 1600, height: 900 },
+    mobile: { light: "/lydia-mobile.png", dark: "/lydia-mobile.png", width: 780, height: 1688 },
   },
 };
 
@@ -32,7 +32,7 @@ export const stacks = {
   nido: ["Next.js 15", "React 19", "TypeScript", "SQLite", "Tailwind CSS", "PWA", "Tailscale"],
   internship: ["Spring Boot", "Angular", "Python", "Docker"],
   portfolio: ["Next.js 16", "GSAP", "Framer Motion", "Tailwind CSS", "TypeScript"],
-  lydia: ["Next.js", "React", "Bootstrap 5", "Vanilla CSS", "SEO"],
+  lydia: ["Next.js 16", "React 19", "Tailwind CSS", "Framer Motion", "Resend", "SEO"],
 };
 
 export const links = {

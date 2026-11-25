@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Mona_Sans } from "next/font/google";
+import { Anton, Caveat, Inter } from "next/font/google";
+import Cursor from "@/components/Cursor";
+import PosterMotion from "@/components/PosterMotion";
 import Navbar from "@/components/Navbar";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
@@ -8,13 +10,10 @@ import { Analytics } from "@vercel/analytics/next";
 import { email, getDictionary, hasLocale, locales, siteUrl, socials } from "@/lib/i18n";
 import "../globals.css";
 
-// Variable on weight and width: the kinetic headlines animate both axes
-const monaSans = Mona_Sans({
-  variable: "--font-mona",
-  subsets: ["latin"],
-  axes: ["wdth"],
-  display: "swap",
-});
+// Poster type: Anton for headlines, Caveat for hand-written notes, Inter for reading
+const anton = Anton({ variable: "--font-anton", subsets: ["latin"], weight: "400", display: "swap" });
+const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], display: "swap" });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 
 export const dynamicParams = false;
 
@@ -68,13 +67,17 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   };
 
   return (
-    <html lang={lang} suppressHydrationWarning className={monaSans.variable}>
-      <body className="antialiased bg-background text-foreground min-h-screen selection:bg-accent selection:text-white">
+    <html lang={lang} suppressHydrationWarning className={`${anton.variable} ${caveat.variable} ${inter.variable}`}>
+      <body className="min-h-screen bg-out p-2.5 text-foreground antialiased md:p-7">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
         <SmoothScrollProvider>
-          <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-            <Navbar lang={lang} t={t.nav} />
-            {children}
+          <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+            <div className="paper mx-auto max-w-[1240px] bg-paper">
+              <Navbar lang={lang} t={t.nav} />
+              {children}
+            </div>
+            <Cursor />
+            <PosterMotion />
             <Analytics />
           </ThemeProvider>
         </SmoothScrollProvider>

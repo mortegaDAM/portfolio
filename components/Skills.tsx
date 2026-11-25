@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import Giant from "@/components/Giant";
 import Marquee from "@/components/Marquee";
+import SectionHead from "@/components/SectionHead";
 import type { Dictionary } from "@/lib/i18n";
-import { gsap, ScrollTrigger, useGsap } from "@/lib/useGsap";
+import { gsap, onEnter, useGsap } from "@/lib/useGsap";
 
 const SCRAMBLE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ/&";
 
@@ -26,38 +26,42 @@ export default function Skills({ t }: { t: Dictionary["skills"] }) {
   const ref = useRef<HTMLElement>(null);
 
   useGsap(ref, (q) => {
-    q(".giant").forEach((el) =>
-      gsap.fromTo(el, { xPercent: -8 }, { xPercent: 4, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } })
-    );
-    q(".skill-title").forEach((el) =>
-      ScrollTrigger.create({ trigger: el, start: "top 88%", onEnter: () => scramble(el), onEnterBack: () => scramble(el) })
-    );
-    q(".skill-tools").forEach((el) =>
-      gsap.from(el.children, { y: 26, opacity: 0, duration: 0.7, ease: "expo.out", stagger: 0.05, scrollTrigger: { trigger: el, start: "top 90%" } })
-    );
+    const lists = q(".skill-tools");
+    lists.forEach((el) => gsap.set(el.children, { y: 18, opacity: 0 }));
+    const stopTitles = onEnter(q(".skill-title"), scramble, "0px 0px -8% 0px");
+    const stopLists = onEnter(lists, (el) => gsap.to(el.children, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out", stagger: 0.04 }), "0px 0px -8% 0px");
+    return () => {
+      stopTitles();
+      stopLists();
+    };
   });
 
   return (
     <section id="skills" ref={ref} className="relative">
-      <Giant text={t.heading} />
-
+      <SectionHead n="03" title={t.heading} note={t.note} />
       <Marquee items={t.arsenal} />
 
-      {t.groups.map((group) => (
-        <div key={group.title} className="gutter grid grid-cols-1 gap-x-[6vw] gap-y-3 border-b border-line py-[34px] md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-          <h3 className="skill-title cond text-[clamp(22px,2.7vw,40px)] font-bold uppercase leading-none" data-text={group.title} translate="no">
-            {group.title}
-          </h3>
-          <div>
-            {group.body && <p className="mb-3.5 max-w-[62ch] leading-relaxed text-muted">{group.body}</p>}
-            <ul className="skill-tools flex flex-wrap gap-x-5 gap-y-1 text-[clamp(18px,2.16vw,31px)] leading-[1.2]" translate="no">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        {t.groups.map((group, i) => (
+          <div key={group.title} className="relative px-[var(--gutter)] py-8">
+            <span className="cap text-muted">{String(i + 1).padStart(2, "0")}</span>
+            <h3 className="skill-title display mt-2 text-[clamp(26px,2.6vw,36px)]" data-text={group.title} translate="no">
+              {group.title}
+            </h3>
+            {group.body && <p className="mt-3 max-w-[48ch] text-sm leading-relaxed text-muted">{group.body}</p>}
+            <ul className="skill-tools mt-4 flex flex-col gap-1.5" translate="no">
               {group.tools.map((tool) => (
-                <li key={tool} className="tool">{tool}</li>
+                <li key={tool} className="flex items-baseline gap-2 text-[15px] font-medium transition-colors hover:text-accent">
+                  <span className="text-accent" aria-hidden="true">—</span>
+                  {tool}
+                </li>
               ))}
             </ul>
+            <span className="rule-x bottom-0" />
+            <span className="rule-y right-0 left-auto hidden sm:block" />
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </section>
   );
 }

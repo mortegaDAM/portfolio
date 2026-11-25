@@ -61,10 +61,11 @@ export default function Marquee({ items }: { items: string[] }) {
   }, []);
 
   return (
-    <div ref={wrap} className="overflow-hidden border-y border-line py-[18px]" aria-hidden="true" translate="no">
-      <div ref={track} className="marquee-track cond flex w-max whitespace-nowrap text-[clamp(36px,6.3vw,99px)] font-bold uppercase leading-none will-change-transform">
+    <div ref={wrap} className="relative overflow-hidden py-[18px]" aria-hidden="true" translate="no">
+      <span className="rule-x bottom-0" />
+      <div ref={track} className="marquee-track display flex w-max whitespace-nowrap text-[clamp(40px,6vw,88px)] leading-none will-change-transform">
         {[...items, ...items].map((item, i) => (
-          <span key={i} className="px-[0.26em]">{item}</span>
+          <span key={i} className="px-[0.3em]">{item}</span>
         ))}
       </div>
     </div>

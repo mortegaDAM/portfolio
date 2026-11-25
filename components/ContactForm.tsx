@@ -73,7 +73,16 @@ export default function ContactForm({ t }: { t: Dictionary["contact"]["form"] })
       </div>
       <label className="flex flex-col gap-1">
         <span className={label}>{t.message}</span>
-        <textarea name="message" required minLength={10} maxLength={5000} rows={4} className={`${field} resize-y`} />
+        {/* A framed box, so it reads as a place to write rather than empty space */}
+        <textarea
+          name="message"
+          required
+          minLength={10}
+          maxLength={5000}
+          rows={3}
+          placeholder={t.placeholder}
+          className="mt-2 w-full resize-y border border-line bg-foreground/[0.04] px-3.5 py-3 text-base text-foreground caret-accent outline-none transition-colors placeholder:text-muted/80 focus:border-accent focus:bg-transparent"
+        />
       </label>
       {/* Honeypot: hidden from people, filled by bots */}
       <input name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
@@ -96,7 +105,7 @@ export default function ContactForm({ t }: { t: Dictionary["contact"]["form"] })
           <button
             type="submit"
             disabled={sending}
-            className="inline-flex items-center gap-3 bg-foreground px-[34px] py-[18px] text-[13px] font-bold uppercase tracking-[0.14em] text-background transition-colors duration-300 hover:bg-accent active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
+            className="cap inline-flex items-center gap-3 bg-foreground px-6 py-3.5 text-paper transition-colors duration-300 hover:bg-accent hover:text-on-accent active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
           >
             {sending ? t.sending : t.send}
             {sending ? <Loader2 size={16} className="animate-spin" /> : <ArrowRight size={16} />}

@@ -3,48 +3,60 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--paper);
+  --color-paper: var(--paper);
+  --color-out: var(--out);
+  --color-foreground: var(--ink);
   --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-ok: var(--ok);
+  --color-note: var(--note);
 
-  --font-sans: var(--font-mona), "Arial Narrow", system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
 }
 
 @layer base {
+  /* Light: printed poster on warm paper, violet ink */
   :root {
-    --background: #f4f0f2;
-    --foreground: #1a1118;
-    --muted: #64565f;
-    --accent: #c8125f;
+    --out: #171512;
+    --paper: #ebe6dc;
+    --ink: #121110;
+    --muted: #5d5953;
+    --accent: #5b3cf0;
+    --on-accent: #ffffff;
     --ok: #18794e;
-    --line: rgba(26, 17, 24, 0.18);
-
-    --accent-rgb: 200, 18, 95;
-    --gutter: clamp(16px, 4vw, 64px);
+    --line: rgba(18, 17, 16, 0.5);
+    --note: #d9c9a8;
+    --accent-rgb: 91, 60, 240;
+    --gutter: 22px;
   }
 
+  /* Dark: the same poster at night, lime ink */
   .dark {
-    --background: #130d12;
-    --foreground: #f3ecf0;
-    --muted: #ad9ea8;
-    --accent: #ff5aa0;
+    --out: #050505;
+    --paper: #161615;
+    --ink: #ece8df;
+    --muted: #9b968d;
+    --accent: #c6f13a;
+    --on-accent: #111111;
     --ok: #4ade80;
-    --line: rgba(243, 236, 240, 0.18);
-
-    --accent-rgb: 255, 90, 160;
+    --line: rgba(236, 232, 223, 0.3);
+    --note: #cbbd9c;
+    --accent-rgb: 198, 241, 58;
   }
 
   html {
-    @apply scroll-smooth;
     scrollbar-width: thin;
-    scrollbar-color: rgba(var(--accent-rgb), 0.5) transparent;
+    scrollbar-color: rgba(var(--accent-rgb), 0.6) var(--out);
+    background: var(--out);
   }
 
   body {
-    @apply bg-background text-foreground font-sans transition-colors duration-500;
+    @apply bg-out text-foreground font-sans;
   }
 }
 
@@ -52,93 +64,152 @@
   padding-inline: var(--gutter);
 }
 
-/* Full-height hero; dvh avoids the mobile address-bar jump where supported */
-@utility min-h-hero {
-  min-height: 100vh;
-  min-height: 100dvh;
+/* Condensed poster type */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: 0.005em;
 }
 
-/* Fixed-height headline row: letters reflow inside it without relaying out the page */
-@utility kin-row {
-  display: block;
-  contain: size layout;
-  white-space: nowrap;
+/* Hand-written marker notes */
+@utility hand {
+  font-family: var(--font-hand);
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 0.9;
+  display: inline-block;
+  rotate: -4deg;
 }
 
-/* Condensed cut of Mona Sans for static headings */
-@utility cond {
-  font-stretch: 80%;
+/* Small spaced caps for labels */
+@utility cap {
+  font-size: 10.5px;
+  line-height: 1.5;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
 }
 
-/* Page wrapper: headlines slide in from outside the viewport */
-.page {
-  overflow-x: hidden;
+/* The sheet of paper everything is printed on, with a little grain in its own background
+   (a texture, not a blended layer over the page, so it costs nothing to paint on scroll) */
+.paper {
+  position: relative;
   overflow-x: clip;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
 }
 
-/* Kinetic headlines: lib/kinetic.ts drives each letter's weight and width */
-.kin {
-  font-weight: 300;
-  font-stretch: 75%;
+.dark .paper {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
 }
 
-.kin-w {
-  display: inline-block;
-  white-space: nowrap;
+/* Printed rules: thin lines that draw themselves in */
+.rule-x,
+.rule-y {
+  position: absolute;
+  background: var(--line);
+  pointer-events: none;
 }
 
-.kin-c,
-.kin-g {
-  display: inline-block;
+.rule-x {
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform-origin: 0 50%;
+}
+
+.rule-y {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform-origin: 50% 0;
+}
+
+/* Strips of tape holding photos and notes */
+.tape::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -11px;
+  left: 38%;
+  width: 70px;
+  height: 22px;
+  background: rgba(214, 195, 160, 0.85);
+  rotate: 3deg;
+}
+
+/* Red-duotone style photo: grey picture printed over the accent colour */
+.duotone {
+  background: var(--accent);
+}
+
+.duotone img {
+  filter: grayscale(1) contrast(1.3) brightness(1.25);
+  mix-blend-mode: multiply;
+}
+
+/* Device frames around project screenshots */
+.device-browser {
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.device-phone {
+  border-radius: 24px;
+  padding: 5px;
+  background: #111;
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.55);
+}
+
+.device-phone > .screen {
+  border-radius: 19px;
+}
+
+.dark .device-phone {
+  background: #2a2a28;
+}
+
+/* Grey veil a scan line wipes away to reveal colour */
+.scan-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  -webkit-backdrop-filter: grayscale(1);
+  backdrop-filter: grayscale(1);
+  clip-path: inset(0 0 0 100%);
 }
 
 .marquee-track > span:nth-child(odd) {
   color: transparent;
-  -webkit-text-stroke: 1px var(--foreground);
-}
-
-.tool {
-  font-weight: 380;
-  font-stretch: 80%;
-  transition: font-weight 0.35s cubic-bezier(0.16, 1, 0.3, 1), font-stretch 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s;
-}
-
-@media (hover: hover) {
-  .tool:hover {
-    font-weight: 800;
-    font-stretch: 112%;
-    color: var(--accent);
-  }
+  -webkit-text-stroke: 1px var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .tool {
-    transition: none;
+  .scan-veil {
+    display: none;
   }
 }
 
-/* Premium Custom Scrollbar */
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--out);
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgba(var(--accent-rgb), 0.5);
+  background-color: rgba(var(--accent-rgb), 0.6);
   border-radius: 10px;
   border: 2px solid transparent;
   background-clip: content-box;
-}
-
-@media (hover: hover) {
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(var(--accent-rgb), 0.8);
-  }
 }

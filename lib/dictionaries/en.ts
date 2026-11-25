@@ -52,7 +52,7 @@ const projects: Project[] = [
     title: "MORTEGA DEV PORTFOLIO",
     summary: "High-end personal portfolio built with modern web technologies.",
     heading: ["THE ", "PROBLEM", " & ARCHITECTURE"],
-    body: "I wanted to create a digital presence that stands out from generic templates. To achieve this, I built a custom portfolio from scratch focused on extreme performance, kinetic variable typography that reacts to the cursor and to scroll, and scroll-driven animations using GSAP. The architecture uses Next.js App Router for optimal SEO and fast load times.",
+    body: "I wanted to create a digital presence that stands out from generic templates. To achieve this, I built a custom portfolio from scratch focused on extreme performance, an editorial poster layout printed on paper, in light and dark, and scroll-driven animations using GSAP. The architecture uses Next.js App Router for optimal SEO and fast load times.",
     stack: stacks.portfolio,
     stats: [
       ["100", "Lighthouse desktop"],
@@ -143,6 +143,7 @@ export const en = {
   },
   work: {
     heading: "WORK",
+    note: "selected",
     dev: "In development",
     confidential: "Confidential",
     private: "Private use",
@@ -152,16 +153,18 @@ export const en = {
     redacted: "Under NDA. Nothing about the product is shown here.",
     projects,
   },
-  journey: { heading: "JOURNEY", items: journey },
-  skills: { heading: "SKILLS & ARSENAL", groups: skillGroups, arsenal },
+  journey: { heading: "JOURNEY", note: "so far", items: journey },
+  skills: { heading: "SKILLS", note: "& arsenal", groups: skillGroups, arsenal },
   contact: {
     lines: ["LET'S BUILD", "SOMETHING", "EXTRAORDINARY"] as [string, string, string],
+    note: "together.",
     label: "Let's build something extraordinary",
     body: "Whether you have a project in mind, need a Full Stack Developer for your team, or just want to say hi, my inbox is always open.",
     form: {
       name: "Name",
       email: "Email",
       message: "Message",
+      placeholder: "Tell me about your project, your role or anything else",
       send: "Send message",
       sending: "Sending",
       sent: "Thanks, your message is on its way. I'll reply to your email soon.",
@@ -177,6 +180,7 @@ export const en = {
   footer: { rights: "© 2026 MARIO ORTEGA. ALL RIGHTS RESERVED." },
   about: {
     lines: ["BEYOND", "THE CODE"] as [string, string],
+    note: "hi!",
     label: "Beyond the code",
     intro: "I am a Junior Java Developer with a degree in Multiplatform App Development and a full stack internship behind me, working every day with Java and Spring Boot. Beyond a solid technical foundation, I bring proven leadership and teamwork experience from my previous career, where I successfully managed and scaled teams of up to 20 people. My analytical mindset allows me to bridge the gap between business requirements and scalable, maintainable code.",
     blocks: [

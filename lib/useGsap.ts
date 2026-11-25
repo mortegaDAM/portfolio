@@ -25,4 +25,21 @@ export function useGsap(scope: RefObject<HTMLElement | null>, setup: (q: Select)
   }, []);
 }
 
+// Runs `cb` once for each target the first time it scrolls into view.
+// One IntersectionObserver for all of them: unlike a ScrollTrigger per element,
+// it never forces the page to be measured, so long pages stay fast on phones.
+export function onEnter(targets: Element[], cb: (el: HTMLElement) => void, rootMargin = "0px 0px -12% 0px") {
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        cb(e.target as HTMLElement);
+      }),
+    { rootMargin }
+  );
+  targets.forEach((t) => io.observe(t));
+  return () => io.disconnect();
+}
+
 export { gsap, ScrollTrigger };

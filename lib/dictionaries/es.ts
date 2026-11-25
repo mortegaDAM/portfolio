@@ -53,7 +53,7 @@ const projects: Project[] = [
     title: "PORTFOLIO MORTEGA DEV",
     summary: "Portfolio personal de alto nivel creado con tecnologías web modernas.",
     heading: ["EL ", "PROBLEMA", " Y LA ARQUITECTURA"],
-    body: "Quería una presencia digital que se saliera de las plantillas genéricas. Para conseguirlo construí este portfolio desde cero, centrado en el rendimiento, en una tipografía variable que reacciona al cursor y al scroll, y en animaciones ligadas al scroll con GSAP. La arquitectura usa el App Router de Next.js para un buen SEO y cargas rápidas.",
+    body: "Quería una presencia digital que se saliera de las plantillas genéricas. Para conseguirlo construí este portfolio desde cero, centrado en el rendimiento, en una maqueta de póster editorial impresa sobre papel, en claro y en oscuro, y en animaciones ligadas al scroll con GSAP. La arquitectura usa el App Router de Next.js para un buen SEO y cargas rápidas.",
     stack: stacks.portfolio,
     stats: [
       ["100", "Lighthouse escritorio"],
@@ -144,6 +144,7 @@ export const es: Dictionary = {
   },
   work: {
     heading: "PROYECTOS",
+    note: "seleccionados",
     dev: "En desarrollo",
     confidential: "Confidencial",
     private: "Uso privado",
@@ -153,16 +154,18 @@ export const es: Dictionary = {
     redacted: "Bajo acuerdo de confidencialidad. Aquí no se muestra nada del producto.",
     projects,
   },
-  journey: { heading: "TRAYECTORIA", items: journey },
-  skills: { heading: "HABILIDADES", groups: skillGroups, arsenal },
+  journey: { heading: "TRAYECTORIA", note: "hasta hoy", items: journey },
+  skills: { heading: "HABILIDADES", note: "y arsenal", groups: skillGroups, arsenal },
   contact: {
     lines: ["CONSTRUYAMOS", "ALGO", "EXTRAORDINARIO"],
+    note: "juntos.",
     label: "Construyamos algo extraordinario",
     body: "Tanto si tienes un proyecto en mente como si buscas un desarrollador full stack para tu equipo o solo quieres saludar, mi bandeja de entrada está siempre abierta.",
     form: {
       name: "Nombre",
       email: "Email",
       message: "Mensaje",
+      placeholder: "Cuéntame tu proyecto, tu vacante o lo que quieras",
       send: "Enviar mensaje",
       sending: "Enviando",
       sent: "Gracias, tu mensaje ya está en camino. Te responderé pronto a tu email.",
@@ -178,6 +181,7 @@ export const es: Dictionary = {
   footer: { rights: "© 2026 MARIO ORTEGA. TODOS LOS DERECHOS RESERVADOS." },
   about: {
     lines: ["MÁS ALLÁ", "DEL CÓDIGO"],
+    note: "¡hola!",
     label: "Más allá del código",
     intro: "Soy programador Java junior, titulado en Desarrollo de Aplicaciones Multiplataforma y con unas prácticas full stack a mis espaldas, y trabajo a diario con Java y Spring Boot. Además de una base técnica sólida, aporto experiencia demostrada en liderazgo y trabajo en equipo de mi carrera anterior, donde dirigí equipos de hasta 20 personas. Mi forma analítica de pensar me ayuda a unir los requisitos de negocio con un código escalable y fácil de mantener.",
     blocks: [
