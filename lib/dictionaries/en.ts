@@ -88,7 +88,8 @@ const journey: JourneyItem[] = [
   { years: "2024–2025", title: "Store Manager", place: "Real Madrid Store · Legends Hospitality", body: "Leading and coordinating teams of up to 20 people." },
   { years: "2024–2026", title: "Multiplatform App Development (DAM)", place: "Universidad Internacional de La Rioja", body: "Java, SQL and Python, then modern web and mobile development." },
   { years: "2025–2026", title: "Full Stack Development Internship", place: "Confidential project", body: "Part of a development team, frontend and backend, on a real product." },
-  { years: "Now", title: "Junior Java Developer", place: "Current role", body: "Java and Spring Boot, together with Power BI, Jaspersoft Studio and DocPath. Encuadre and Recmnd keep growing on the side.", now: true },
+  { years: "Jun–Dec 2026", title: "Junior Java Developer", place: "Cil Marketing Directo", body: "Java and Spring Boot, together with Power BI, Jaspersoft Studio and DocPath." },
+  { years: "Now", title: "Open to my next role", place: "Madrid · on-site, hybrid or remote", body: "Looking for a new developer role. Encuadre and Recmnd keep growing on the side.", now: true },
 ];
 
 const skillGroups: SkillGroup[] = [
@@ -138,7 +139,7 @@ export const en = {
     role: "FullStack Software Developer | Junior",
     tagline: "Transforming complex business requirements into scalable, high-performance web experiences. Full Stack Developer bridging the gap between clean code and real-world impact.",
     available: "Junior Java Developer",
-    where: "Currently working · Madrid",
+    where: "Available · Madrid",
     cv: "Download CV",
   },
   work: {
@@ -182,11 +183,11 @@ export const en = {
     lines: ["BEYOND", "THE CODE"] as [string, string],
     note: "hi!",
     label: "Beyond the code",
-    intro: "I am a Junior Java Developer with a degree in Multiplatform App Development and a full stack internship behind me, working every day with Java and Spring Boot. Beyond a solid technical foundation, I bring proven leadership and teamwork experience from my previous career, where I successfully managed and scaled teams of up to 20 people. My analytical mindset allows me to bridge the gap between business requirements and scalable, maintainable code.",
+    intro: "I am a Junior Java Developer with a degree in Multiplatform App Development, a full stack internship behind me and experience as a Junior Java Developer at Cil Marketing Directo, working with Java and Spring Boot. Beyond a solid technical foundation, I bring proven leadership and teamwork experience from my previous career, where I successfully managed and scaled teams of up to 20 people. My analytical mindset allows me to bridge the gap between business requirements and scalable, maintainable code.",
     blocks: [
       {
         title: "A New Chapter",
-        body: "After finishing my software development studies and a full stack internship, I now work as a Junior Java Developer with Spring Boot, Power BI, Jaspersoft Studio and DocPath. I keep a fresh perspective and an insatiable hunger for learning, and I don't close doors to any specialization, whether it's frontend polishing, backend architecture, or cloud infrastructure.",
+        body: "After finishing my software development studies and a full stack internship, I worked as a Junior Java Developer at Cil Marketing Directo with Spring Boot, Power BI, Jaspersoft Studio and DocPath, and I am now looking for my next role. I keep a fresh perspective and an insatiable hunger for learning, and I don't close doors to any specialization, whether it's frontend polishing, backend architecture, or cloud infrastructure.",
       },
       {
         title: "Leadership & Synergy",

@@ -89,7 +89,8 @@ const journey: JourneyItem[] = [
   { years: "2024–2025", title: "Encargado de tienda", place: "Real Madrid Store · Legends Hospitality", body: "Dirección y coordinación de equipos de hasta 20 personas." },
   { years: "2024–2026", title: "Desarrollo de Aplicaciones Multiplataforma (DAM)", place: "Universidad Internacional de La Rioja", body: "Java, SQL y Python, y después desarrollo web y móvil moderno." },
   { years: "2025–2026", title: "Prácticas de desarrollo full stack", place: "Proyecto confidencial", body: "En un equipo de desarrollo, frontend y backend, sobre un producto real." },
-  { years: "Hoy", title: "Programador Java Junior", place: "Puesto actual", body: "Java y Spring Boot, junto con Power BI, Jaspersoft Studio y DocPath. En paralelo sigo desarrollando Encuadre y Recmnd.", now: true },
+  { years: "Jun–Dic 2026", title: "Desarrollador Java Junior", place: "Cil Marketing Directo", body: "Java y Spring Boot, junto con Power BI, Jaspersoft Studio y DocPath." },
+  { years: "Hoy", title: "Disponible para mi próximo puesto", place: "Madrid · presencial, híbrido o remoto", body: "Busco un nuevo puesto como desarrollador. En paralelo sigo desarrollando Encuadre y Recmnd.", now: true },
 ];
 
 const skillGroups: SkillGroup[] = [
@@ -139,7 +140,7 @@ export const es: Dictionary = {
     role: "Desarrollador de software full stack | Junior",
     tagline: "Convierto requisitos de negocio complejos en experiencias web escalables y de alto rendimiento. Desarrollador full stack que une el código limpio con el impacto real.",
     available: "Programador Java junior",
-    where: "En activo · Madrid",
+    where: "Disponible · Madrid",
     cv: "Descargar CV",
   },
   work: {
@@ -183,11 +184,11 @@ export const es: Dictionary = {
     lines: ["MÁS ALLÁ", "DEL CÓDIGO"],
     note: "¡hola!",
     label: "Más allá del código",
-    intro: "Soy programador Java junior, titulado en Desarrollo de Aplicaciones Multiplataforma y con unas prácticas full stack a mis espaldas, y trabajo a diario con Java y Spring Boot. Además de una base técnica sólida, aporto experiencia demostrada en liderazgo y trabajo en equipo de mi carrera anterior, donde dirigí equipos de hasta 20 personas. Mi forma analítica de pensar me ayuda a unir los requisitos de negocio con un código escalable y fácil de mantener.",
+    intro: "Soy programador Java junior, titulado en Desarrollo de Aplicaciones Multiplataforma, con unas prácticas full stack a mis espaldas y experiencia como desarrollador Java junior en Cil Marketing Directo, trabajando con Java y Spring Boot. Además de una base técnica sólida, aporto experiencia demostrada en liderazgo y trabajo en equipo de mi carrera anterior, donde dirigí equipos de hasta 20 personas. Mi forma analítica de pensar me ayuda a unir los requisitos de negocio con un código escalable y fácil de mantener.",
     blocks: [
       {
         title: "Un nuevo capítulo",
-        body: "Después de terminar mis estudios de desarrollo de software y unas prácticas full stack, ahora trabajo como programador Java junior con Spring Boot, Power BI, Jaspersoft Studio y DocPath. Mantengo una mirada fresca y muchas ganas de aprender, y no cierro la puerta a ninguna especialidad, ya sea pulir el frontend, la arquitectura de backend o la infraestructura cloud.",
+        body: "Después de terminar mis estudios de desarrollo de software y unas prácticas full stack, trabajé como desarrollador Java junior en Cil Marketing Directo con Spring Boot, Power BI, Jaspersoft Studio y DocPath, y ahora busco mi próximo puesto. Mantengo una mirada fresca y muchas ganas de aprender, y no cierro la puerta a ninguna especialidad, ya sea pulir el frontend, la arquitectura de backend o la infraestructura cloud.",
       },
       {
         title: "Liderazgo y equipo",
